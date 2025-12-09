@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Constructora NEBULL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Constructora NEBULL - Construcción de viviendas, locales comerciales, edificios básicos y proyectos llave en mano en la Quinta Región y zonas cercanas."
+  />
+
+  <!-- Fuente Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --color-primario: #2563eb;
+      --color-secundario: #0f172a;
+      --color-acento: #fbbf24;
+      --color-fondo: #020617;
+      --color-claro: #f9fafb;
+      --color-texto: #e5e7eb;
+      --radio: 12px;
+      --transicion: 0.25s ease;
+      --shadow-suave: 0 18px 45px rgba(15, 23, 42, 0.55);
+      --max-ancho: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: var(--color-texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .contenedor {
+      max-width: var(--max-ancho);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: transform var(--transicion), box-shadow var(--transicion),
+        background var(--transicion), color var(--transicion), opacity var(--transicion);
+      white-space: nowrap;
+    }
+
+    .boton-primario {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+    }
+
+    .boton-primario:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.65);
+    }
+
+    .boton-secundario {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--color-claro);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .boton-secundario:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-2px);
+    }
+
+    .etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top left, rgba(250, 204, 21, 0.22), transparent),
+        rgba(15, 23, 42, 0.9);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #e5e7eb;
+    }
+
+    .etiqueta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fbbf24 0, #f59e0b 50%, transparent 100%);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.96),
+        rgba(15, 23, 42, 0.8),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.9));
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-titulo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-claro);
+    }
+
+    .logo-subtitulo {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e5e7eb;
+      position: relative;
+      padding-bottom: 0.15rem;
+      opacity: 0.8;
+      transition: opacity var(--transicion), color var(--transicion);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24, #2563eb);
+      transition: width var(--transicion);
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: #ffffff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      transition: transform var(--transicion), opacity var(--transicion);
+    }
+
+    .nav-movil {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.75rem 0 1rem 0;
+    }
+
+    .nav-movil a {
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .hero {
+      padding: 4.8rem 0 4rem;
+      position: relative;
+    }
+
+    .hero-fondo {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 0, rgba(59, 130, 246, 0.32), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(15, 23, 42, 0.95), #020617 70%),
+        url("https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg?auto=compress&cs=tinysrgb&w=1600");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.28;
+      filter: grayscale(10%);
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.9));
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-titulo {
+      margin-top: 1.5rem;
+      font-size: clamp(2.3rem, 3vw + 1.6rem, 3.6rem);
+      font-weight: 700;
+      color: var(--color-claro);
+      letter-spacing: -0.04em;
+      animation: slideUp 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-titulo span {
+      background: linear-gradient(135deg, #fbbf24, #fb923c, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-texto {
+      margin-top: 1rem;
+      font-size: 0.98rem;
+      color: #cbd5f5;
+      max-width: 32rem;
+      animation: fadeIn 1.6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-datos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-datos strong {
+      color: #e5e7eb;
+    }
+
+    .hero-acciones {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      animation: fadeIn 1.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-sellos {
+      margin-top: 2.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .hero-sello {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-sello strong {
+      color: #e5e7eb;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 1.4rem;
+      background: radial-gradient(circle at top left, #020617, #020617 65%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-suave);
+      overflow: hidden;
+      min-height: 260px;
+      transform: translateY(18px);
+      animation: floatCard 6s ease-in-out infinite alternate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at top, rgba(59, 130, 246, 0.22), transparent 55%),
+        radial-gradient(circle at 60% 120%, rgba(234, 179, 8, 0.18), transparent 50%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-card-contenido {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .hero-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(15, 118, 110, 0.8);
+      font-size: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    .hero-card-badge span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #22c55e 0, #16a34a 50%, transparent 100%);
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.85);
+      font-size: 0.65rem;
+    }
+
+    .hero-card-titulo {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-card-lista {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .hero-card-item span {
+      margin-top: 0.2rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(59, 130, 246, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #60a5fa;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .hero-card-sello {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-card-sello strong {
+      color: #e5e7eb;
+      font-size: 0.95rem;
+    }
+
+    .hero-card-tag {
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.9);
+      border: 1px solid rgba(191, 219, 254, 0.6);
+      color: #eff6ff;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      position: relative;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-claro);
+      letter-spacing: -0.02em;
+    }
+
+    section p.section-subtitulo {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      max-width: 32rem;
+    }
+
+    .servicios-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.7rem;
+    }
+
+    .servicio {
+      border-radius: var(--radio);
+      padding: 1.4rem;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.85), #020617);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform var(--transicion), box-shadow var(--transicion),
+        border-color var(--transicion);
+    }
+
+    .servicio:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      border-color: rgba(96, 165, 250, 0.8);
+    }
+
+    .servicio-icono {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: rgba(37, 99, 235, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .servicio h3 {
+      font-size: 1rem;
+      color: var(--color-claro);
+    }
+
+    .servicio p {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      flex: 1;
+    }
+
+    .servicio span {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-top: 0.4rem;
+    }
+
+    .proyectos-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .proyecto {
+      border-radius: var(--radio);
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.7);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0);
+      transition: transform var(--transicion), box-shadow var(--transicion);
+    }
+
+    .proyecto:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.95);
+    }
+
+    .proyecto-imagen {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .proyecto-imagen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.9));
+    }
+
+    .proyecto-1 {
+      background-image: url("https://images.pexels.com/photos/8961067/pexels-photo-8961067.jpeg?auto=compress&cs=tinysrgb&w=1600");
+    }
+
+    .proyecto-2 {
+      background-image: url("https://images.pexels.com/photos/3862371/pexels-photo-3862371.jpeg?auto=compress&cs=tinysrgb&w=1600");
+    }
+
+    .proyecto-3 {
+      background-image: url("https://images.pexels.com/photos/7937461/pexels-photo-7937461.jpeg?auto=compress&cs=tinysrgb&w=1600");
+    }
+
+    .proyecto-contenido {
+      padding: 1.05rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .proyecto-titulo {
+      font-size: 0.98rem;
+      color: var(--color-claro);
+      font-weight: 600;
+    }
+
+    .proyecto-detalles {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .proyecto-meta {
+      margin-top: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    .contacto-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.2rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .campo label {
+      color: #e5e7eb;
+    }
+
+    .campo input,
+    .campo textarea {
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transicion), box-shadow var(--transicion),
+        background var(--transicion), transform var(--transicion);
+    }
+
+    .campo input:focus,
+    .campo textarea:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.6);
+      transform: translateY(-1px);
+      background: #020617;
+    }
+
+    .campo textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contacto-info {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contacto-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+
+    .contacto-item-icono {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .contacto-item-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .contacto-item-copy strong {
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .contacto-item-copy span {
+      color: #9ca3af;
+      font-size: 0.82rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(55, 65, 81, 0.8);
+      padding: 1.3rem 0 1.6rem;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #e5e7eb;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.3rem;
+      right: 1.3rem;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      box-shadow: 0 18px 42px rgba(34, 197, 94, 0.7);
+      text-decoration: none;
+      z-index: 60;
+      transition: transform var(--transicion), box-shadow var(--transicion),
+        background var(--transicion);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 20px 52px rgba(34, 197, 94, 0.9);
+      background: #16a34a;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatCard {
+      from {
+        transform: translateY(10px);
+      }
+      to {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .servicios-grid,
+      .proyectos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contacto-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-movil {
+        display: flex;
+      }
+
+      section {
+        padding: 3rem 0;
+      }
+
+      .servicios-grid,
+      .proyectos-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .whatsapp-float {
+        width: 46px;
+        height: 46px;
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Botón WhatsApp -->
+  <a
+    href="https://wa.me/56976451251?text=Hola%20Constructora%20NEBULL,%20quiero%20cotizar%20un%20proyecto."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chatea por WhatsApp"
+  >
+    💬
+  </a>
+
+  <header>
+    <div class="contenedor nav">
+      <div class="logo">
+        <!-- IMPORTANTE: sube tu logo como 'logo-nebull.png' al mismo repositorio -->
+        <img src="logo-nebull.png" alt="Logo Constructora NEBULL" />
+        <div class="logo-texto">
+          <span class="logo-titulo">NEBULL</span>
+          <span class="logo-subtitulo">Constructora</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-toggle" id="navToggle" aria-label="Menú móvil">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="contenedor nav-movil" id="navMovil" style="display: none;">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-fondo"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="contenedor hero-grid">
+        <div>
+          <div class="etiqueta">
+            <span class="etiqueta-dot"></span>
+            NEBULL Constructora · Quinta Región y zonas cercanas
+          </div>
+
+          <h1 class="hero-titulo">
+            Construcción profesional
+            <span>desde cero y llave en mano</span>
+          </h1>
+
+          <p class="hero-texto">
+            Desarrollamos proyectos de viviendas, locales comerciales y edificios básicos
+            con enfoque en calidad, seguridad y cumplimiento de plazos. Ejecutamos obras
+            con sistemas como MetalCon y soluciones tradicionales, integrando arquitectura,
+            permisos y construcción en un mismo equipo.
+          </p>
+
+          <div class="hero-datos">
+            <span><strong>Servicios integrales</strong> desde arquitectura hasta entrega final</span>
+            <span><strong>Zona de trabajo:</strong> Quinta Región y sectores cercanos</span>
+          </div>
+
+          <div class="hero-acciones">
+            <a href="#contacto" class="boton boton-primario">
+              Solicitar cotización
+            </a>
+            <a href="tel:+56976451251" class="boton boton-secundario">
+              Llamar ahora
+            </a>
+          </div>
+
+          <div class="hero-sellos">
+            <div class="hero-sello">
+              <strong>Proyectos llave en mano</strong>
+              <span>Nos encargamos de todas las etapas, desde la idea hasta la entrega.</span>
+            </div>
+            <div class="hero-sello">
+              <strong>Transparencia y comunicación</strong>
+              <span>Planificación por etapas, presupuestos claros y seguimiento constante.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen de servicios Constructora NEBULL">
+          <div class="hero-card-contenido">
+            <div class="hero-card-badge">
+              <span>✓</span>
+              Proyectos para familias y empresas
+            </div>
+
+            <div>
+              <h2 class="hero-card-titulo">¿Qué podemos construir para ti?</h2>
+              <p style="font-size: 0.8rem; color: #9ca3af; margin-top: 0.2rem;">
+                Nos adaptamos a tu presupuesto y necesidades, priorizando la seguridad
+                estructural y el diseño arquitectónico de tu proyecto.
+              </p>
+            </div>
+
+            <div class="hero-card-lista">
+              <div class="hero-card-item">
+                <span>•</span>
+                <p>Viviendas nuevas desde cero en MetalCon u otros sistemas.</p>
+              </div>
+              <div class="hero-card-item">
+                <span>•</span>
+                <p>Viviendas y proyectos llave en mano para entrega final.</p>
+              </div>
+              <div class="hero-card-item">
+                <span>•</span>
+                <p>Locales comerciales y habilitación de espacios.</p>
+              </div>
+              <div class="hero-card-item">
+                <span>•</span>
+                <p>Edificios básicos y obras de pequeña y mediana escala.</p>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <div class="hero-card-sello">
+                <strong>Constructora NEBULL</strong>
+                <span>Equipo integral: arquitectura + construcción</span>
+              </div>
+              <span class="hero-card-tag">Cotiza tu proyecto hoy</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicios" class="reveal">
+      <div class="contenedor">
+        <h2>Servicios integrales</h2>
+        <p class="section-subtitulo">
+          Ofrecemos soluciones completas para viviendas, locales comerciales y edificios
+          básicos, desde la etapa de diseño hasta la entrega de la obra terminada.
+        </p>
+
+        <div class="servicios-grid">
+          <article class="servicio">
+            <div class="servicio-icono">🏠</div>
+            <h3>Construcción de viviendas</h3>
+            <p>
+              Viviendas diseñadas a medida, utilizando sistemas como MetalCon y soluciones
+              tradicionales. Desde la excavación inicial hasta las terminaciones finales.
+            </p>
+            <span>Ideal para proyectos familiares o de inversión.</span>
+          </article>
+
+          <article class="servicio">
+            <div class="servicio-icono">🔑</div>
+            <h3>Viviendas llave en mano</h3>
+            <p>
+              Nos encargamos de todo: arquitectura, permisos, construcción y entrega.
+              Recibes tu vivienda lista para habitar, con cada etapa planificada.
+            </p>
+            <span>Una sola empresa, todo el proceso.</span>
+          </article>
+
+          <article class="servicio">
+            <div class="servicio-icono">🏢</div>
+            <h3>Locales comerciales</h3>
+            <p>
+              Construcción y habilitación de locales, oficinas y pequeños edificios
+              para uso comercial, con enfoque en funcionalidad y normativa vigente.
+            </p>
+            <span>Perfecto para emprendedores y pymes.</span>
+          </article>
+
+          <article class="servicio">
+            <div class="servicio-icono">🏗️</div>
+            <h3>Edificios básicos</h3>
+            <p>
+              Proyectos de edificios simples y de mediana escala, con diseño estructural
+              seguro y soluciones adaptadas al uso y al terreno.
+            </p>
+            <span>Desde fundaciones hasta terminaciones.</span>
+          </article>
+
+          <article class="servicio">
+            <div class="servicio-icono">📐</div>
+            <h3>Arquitectura y diseño</h3>
+            <p>
+              Desarrollo de proyectos arquitectónicos, modelación y propuestas de diseño
+              interior y exterior para que visualices tu obra antes de construir.
+            </p>
+            <span>Diseño coherente con tu presupuesto.</span>
+          </article>
+
+          <article class="servicio">
+            <div class="servicio-icono">📄</div>
+            <h3>Regularización de planos</h3>
+            <p>
+              Regularización, actualización y tramitación de planos ante municipalidad
+              y entidades correspondientes. Ordenamos la parte técnica de tu proyecto.
+            </p>
+            <span>Menos trámites para ti, más gestión de nuestra parte.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="reveal">
+      <div class="contenedor">
+        <h2>Referencias de proyectos</h2>
+        <p class="section-subtitulo">
+          Imágenes referenciales inspiradas en proyectos reales de construcción de viviendas,
+          MetalCon y habilitación de locales. Puedes reemplazar estas fotos por imágenes
+          propias o de Pinterest que te representen mejor.
+        </p>
+
+        <div class="proyectos-grid">
+          <article class="proyecto">
+            <div class="proyecto-imagen proyecto-1"></div>
+            <div class="proyecto-contenido">
+              <h3 class="proyecto-titulo">Vivienda unifamiliar en MetalCon</h3>
+              <p class="proyecto-detalles">
+                Vivienda desde cero con estructura MetalCon, diseño moderno y espacios
+                pensados para una familia en crecimiento.
+              </p>
+              <div class="proyecto-meta">
+                <span>Tipo: Vivienda nueva</span>
+                <span>Etapa: Llave en mano</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proyecto">
+            <div class="proyecto-imagen proyecto-2"></div>
+            <div class="proyecto-contenido">
+              <h3 class="proyecto-titulo">Local comercial en sector urbano</h3>
+              <p class="proyecto-detalles">
+                Habilitación interior y fachada para local comercial, optimizando recorrido
+                de clientes y áreas de exhibición.
+              </p>
+              <div class="proyecto-meta">
+                <span>Tipo: Local comercial</span>
+                <span>Ubicación: Quinta Región</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="proyecto">
+            <div class="proyecto-imagen proyecto-3"></div>
+            <div class="proyecto-contenido">
+              <h3 class="proyecto-titulo">Edificio básico para pymes</h3>
+              <p class="proyecto-detalles">
+                Edificio sencillo, pensado para oficinas y bodegas, considerando
+                circulación, iluminación y seguridad.
+              </p>
+              <div class="proyecto-meta">
+                <span>Tipo: Edificio básico</span>
+                <span>Escala: Pequeña / mediana</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="reveal">
+      <div class="contenedor">
+        <h2>Cotiza tu proyecto con NEBULL</h2>
+        <p class="section-subtitulo">
+          Cuéntanos qué necesitas construir o regularizar. Te responderemos con una
+          propuesta clara, etapas definidas y un plan realista de ejecución.
+        </p>
+
+        <div class="contacto-grid">
+          <form
+            onsubmit="event.preventDefault(); alert('Este formulario es solo demostrativo. Puedes conectarlo a tu correo o a un servicio externo cuando quieras.');"
+          >
+            <div class="campo">
+              <label for="nombre">Nombre y apellido</label>
+              <input id="nombre" type="text" placeholder="Ej: Juan Pérez" required />
+            </div>
+
+            <div class="campo">
+              <label for="email">Correo electrónico</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="Ej: nombre@correo.cl"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input
+                id="telefono"
+                type="tel"
+                placeholder="Ej: +56 9 7645 1251"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="tipo">Tipo de proyecto</label>
+              <input
+                id="tipo"
+                type="text"
+                placeholder="Vivienda nueva, local comercial, edificio básico, regularización, etc."
+              />
+            </div>
+
+            <div class="campo">
+              <label for="mensaje">Describe tu proyecto</label>
+              <textarea
+                id="mensaje"
+                placeholder="Cuéntanos dimensiones aproximadas, comuna, tipo de obra y si necesitas proyecto llave en mano."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="boton boton-primario">
+              Enviar solicitud
+            </button>
+          </form>
+
+          <div class="contacto-info">
+            <div class="contacto-item">
+              <div class="contacto-item-icono">📍</div>
+              <div class="contacto-item-copy">
+                <strong>Zona de trabajo</strong>
+                <span>Quinta Región de Chile y zonas cercanas.</span>
+              </div>
+            </div>
+
+            <div class="contacto-item">
+              <div class="contacto-item-icono">📞</div>
+              <div class="contacto-item-copy">
+                <strong>Teléfono / WhatsApp</strong>
+                <span>+56 9 7645 1251</span>
+              </div>
+            </div>
+
+            <div class="contacto-item">
+              <div class="contacto-item-icono">📧</div>
+              <div class="contacto-item-copy">
+                <strong>Correo de contacto</strong>
+                <span>nebullconstructora.gmail.com</span>
+              </div>
+            </div>
+
+            <div class="contacto-item">
+              <div class="contacto-item-icono">🧱</div>
+              <div class="contacto-item-copy">
+                <strong>Tipos de proyecto</strong>
+                <span>Viviendas nuevas, llave en mano, locales comerciales, edificios básicos y servicios integrales de arquitectura y regularización.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor footer-grid">
+      <span>© <span id="year"></span> Constructora NEBULL · Todos los derechos reservados.</span>
+      <div class="footer-links">
+        <a href="#inicio">Volver arriba</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const navToggle = document.getElementById("navToggle");
+    const navMovil = document.getElementById("navMovil");
+
+    navToggle.addEventListener("click", () => {
+      const visible = navMovil.style.display === "flex";
+      navMovil.style.display = visible ? "none" : "flex";
+
+      const spans = navToggle.querySelectorAll("span");
+      if (!visible) {
+        spans[0].style.transform = "translateY(6px) rotate(45deg)";
+        spans[1].style.opacity = "0";
+        spans[2].style.transform = "translateY(-6px) rotate(-45deg)";
+      } else {
+        spans[0].style.transform = "";
+        spans[1].style.opacity = "1";
+        spans[2].style.transform = "";
+      }
+    });
+
+    navMovil.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMovil.style.display = "none";
+        const spans = navToggle.querySelectorAll("span");
+        spans[0].style.transform = "";
+        spans[1].style.opacity = "1";
+        spans[2].style.transform = "";
+      });
+    });
+
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.18,
+      }
+    );
+
+    reveals.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
